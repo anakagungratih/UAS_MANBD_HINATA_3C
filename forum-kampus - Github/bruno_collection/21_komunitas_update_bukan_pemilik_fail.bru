@@ -1,0 +1,25 @@
+meta {
+  name: 21_komunitas_update_bukan_pemilik_fail
+  type: http
+  seq: 21
+}
+
+put {
+  url: {{base_url}}/komunitas/{{komunitas_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{komang_token}}
+}
+
+body:json {
+  {
+    "deskripsi": "Coba ubah"
+  }
+}
+
+assert {
+  res.status: eq 403
+}

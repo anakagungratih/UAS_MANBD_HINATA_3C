@@ -1,0 +1,15 @@
+meta {
+  name: 19_komunitas_detail
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{base_url}}/komunitas/{{komunitas_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

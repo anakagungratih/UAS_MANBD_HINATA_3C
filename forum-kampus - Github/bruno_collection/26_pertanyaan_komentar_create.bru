@@ -1,0 +1,31 @@
+meta {
+  name: 26_pertanyaan_komentar_create
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{base_url}}/pertanyaan/{{pertanyaan_id}}/komentar
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{komang_token}}
+}
+
+body:json {
+  {
+    "isi": "Versi Python-nya berapa?"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("komentar_p_id", String(res.body.id));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

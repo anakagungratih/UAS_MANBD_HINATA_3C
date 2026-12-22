@@ -1,0 +1,25 @@
+meta {
+  name: 20_komunitas_update
+  type: http
+  seq: 20
+}
+
+put {
+  url: {{base_url}}/komunitas/{{komunitas_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "deskripsi": "Deskripsi diperbarui"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

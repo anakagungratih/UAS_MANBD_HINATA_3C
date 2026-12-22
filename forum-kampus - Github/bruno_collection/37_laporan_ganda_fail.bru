@@ -1,0 +1,27 @@
+meta {
+  name: 37_laporan_ganda_fail
+  type: http
+  seq: 37
+}
+
+post {
+  url: {{base_url}}/laporan
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "target_tipe": "jawaban",
+    "target_id": "{{jawaban_id}}",
+    "alasan": "spam"
+  }
+}
+
+assert {
+  res.status: eq 409
+}

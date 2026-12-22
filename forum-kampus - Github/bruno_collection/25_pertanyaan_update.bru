@@ -1,0 +1,25 @@
+meta {
+  name: 25_pertanyaan_update
+  type: http
+  seq: 25
+}
+
+put {
+  url: {{base_url}}/pertanyaan/{{pertanyaan_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "judul": "Cara menghubungkan FastAPI ke MongoDB dengan PyMongo?"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,26 @@
+meta {
+  name: 16_user_update
+  type: http
+  seq: 16
+}
+
+put {
+  url: {{base_url}}/users/{{user_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "nama": "Mahasiswa Uji Baru",
+    "bio": "Bio diperbarui"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

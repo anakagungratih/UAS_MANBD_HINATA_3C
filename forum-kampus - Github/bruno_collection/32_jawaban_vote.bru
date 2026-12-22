@@ -1,0 +1,25 @@
+meta {
+  name: 32_jawaban_vote
+  type: http
+  seq: 32
+}
+
+put {
+  url: {{base_url}}/jawaban/{{jawaban_id}}/vote
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "nilai": 1
+  }
+}
+
+assert {
+  res.status: eq 200
+}

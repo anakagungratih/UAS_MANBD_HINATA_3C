@@ -1,0 +1,15 @@
+meta {
+  name: 35_pertanyaan_detail
+  type: http
+  seq: 35
+}
+
+get {
+  url: {{base_url}}/pertanyaan/{{pertanyaan_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

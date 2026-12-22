@@ -1,0 +1,26 @@
+meta {
+  name: 12_tag_update
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{base_url}}/tag/{{tag_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "deskripsi": "Topik Docker dan container",
+    "terverifikasi": true
+  }
+}
+
+assert {
+  res.status: eq 200
+}

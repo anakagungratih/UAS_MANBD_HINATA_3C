@@ -1,0 +1,19 @@
+meta {
+  name: 43_laporan_delete
+  type: http
+  seq: 43
+}
+
+delete {
+  url: {{base_url}}/laporan/{{laporan_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+assert {
+  res.status: eq 200
+}

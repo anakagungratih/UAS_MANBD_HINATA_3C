@@ -1,0 +1,25 @@
+meta {
+  name: 33_jawaban_vote_sendiri_fail
+  type: http
+  seq: 33
+}
+
+put {
+  url: {{base_url}}/jawaban/{{jawaban_id}}/vote
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{komang_token}}
+}
+
+body:json {
+  {
+    "nilai": 1
+  }
+}
+
+assert {
+  res.status: eq 403
+}

@@ -1,0 +1,19 @@
+meta {
+  name: 47_pertanyaan_komentar_delete
+  type: http
+  seq: 47
+}
+
+delete {
+  url: {{base_url}}/pertanyaan/{{pertanyaan_id}}/komentar/{{komentar_p_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{komang_token}}
+}
+
+assert {
+  res.status: eq 200
+}

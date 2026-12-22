@@ -1,0 +1,21 @@
+meta {
+  name: 24_pertanyaan_list
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{base_url}}/pertanyaan?cari=fastapi&halaman=1&batas=10
+  body: none
+  auth: none
+}
+
+params:query {
+  cari: fastapi
+  halaman: 1
+  batas: 10
+}
+
+assert {
+  res.status: eq 200
+}

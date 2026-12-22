@@ -1,0 +1,28 @@
+meta {
+  name: 03_login_made
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{made_email}}",
+    "password": "{{password}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("made_token", String(res.body.access_token));
+  }
+}
+
+assert {
+  res.status: eq 200
+}

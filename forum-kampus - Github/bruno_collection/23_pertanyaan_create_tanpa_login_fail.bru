@@ -1,0 +1,22 @@
+meta {
+  name: 23_pertanyaan_create_tanpa_login_fail
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{base_url}}/pertanyaan
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "judul": "Pertanyaan tanpa login",
+    "isi": "Harus ditolak"
+  }
+}
+
+assert {
+  res.status: eq 401
+}

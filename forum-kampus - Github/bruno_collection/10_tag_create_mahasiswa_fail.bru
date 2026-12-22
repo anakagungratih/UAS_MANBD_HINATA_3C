@@ -1,0 +1,27 @@
+meta {
+  name: 10_tag_create_mahasiswa_fail
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/tag
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "nama": "Tag Ilegal",
+    "slug": "tag-ilegal",
+    "jenis": "topik"
+  }
+}
+
+assert {
+  res.status: eq 403
+}

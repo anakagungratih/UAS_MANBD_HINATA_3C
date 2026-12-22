@@ -1,0 +1,19 @@
+meta {
+  name: 49_komunitas_delete
+  type: http
+  seq: 49
+}
+
+delete {
+  url: {{base_url}}/komunitas/{{komunitas_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+assert {
+  res.status: eq 200
+}

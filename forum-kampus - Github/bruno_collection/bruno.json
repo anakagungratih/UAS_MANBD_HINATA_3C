@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Forum Kampus (MySQL + MongoDB)",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

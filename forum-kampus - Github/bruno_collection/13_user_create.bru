@@ -1,0 +1,37 @@
+meta {
+  name: 13_user_create
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{base_url}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "nama": "Mahasiswa Uji",
+    "username": "uji_{{uid}}",
+    "email": "uji_{{uid}}@student.kampus.ac.id",
+    "password": "rahasia123",
+    "id_prodi": 3,
+    "angkatan": 2024,
+    "role": "mahasiswa"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("user_id", String(res.body.id_user));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

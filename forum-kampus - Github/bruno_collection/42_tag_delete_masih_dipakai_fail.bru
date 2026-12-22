@@ -1,0 +1,19 @@
+meta {
+  name: 42_tag_delete_masih_dipakai_fail
+  type: http
+  seq: 42
+}
+
+delete {
+  url: {{base_url}}/tag/{{tag_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+assert {
+  res.status: eq 409
+}

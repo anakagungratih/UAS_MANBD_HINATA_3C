@@ -1,0 +1,25 @@
+meta {
+  name: 30_jawaban_update
+  type: http
+  seq: 30
+}
+
+put {
+  url: {{base_url}}/jawaban/{{jawaban_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{komang_token}}
+}
+
+body:json {
+  {
+    "isi": "Buat MongoClient(MONGO_URI), lalu pilih database-nya."
+  }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,19 @@
+meta {
+  name: 50_tag_delete
+  type: http
+  seq: 50
+}
+
+delete {
+  url: {{base_url}}/tag/{{tag_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+assert {
+  res.status: eq 200
+}

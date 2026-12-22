@@ -1,0 +1,31 @@
+meta {
+  name: 31_jawaban_komentar_create
+  type: http
+  seq: 31
+}
+
+post {
+  url: {{base_url}}/jawaban/{{jawaban_id}}/komentar
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "isi": "Berhasil, terima kasih!"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("komentar_j_id", String(res.body.id));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

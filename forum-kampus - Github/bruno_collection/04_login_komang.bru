@@ -1,0 +1,28 @@
+meta {
+  name: 04_login_komang
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{komang_email}}",
+    "password": "{{password}}"
+  }
+}
+
+script:post-response {
+  if (res.status === 200) {
+    bru.setEnvVar("komang_token", String(res.body.access_token));
+  }
+}
+
+assert {
+  res.status: eq 200
+}

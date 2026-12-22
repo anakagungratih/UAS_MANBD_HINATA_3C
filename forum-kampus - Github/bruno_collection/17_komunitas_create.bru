@@ -1,0 +1,32 @@
+meta {
+  name: 17_komunitas_create
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{base_url}}/komunitas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "nama_komunitas": "Komunitas Uji {{uid}}",
+    "deskripsi": "Dibuat dari Bruno"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("komunitas_id", String(res.body.id_komunitas));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

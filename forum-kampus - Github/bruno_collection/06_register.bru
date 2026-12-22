@@ -1,0 +1,32 @@
+meta {
+  name: 06_register
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nama": "User Daftar",
+    "username": "daftar_{{uid}}",
+    "email": "daftar_{{uid}}@student.kampus.ac.id",
+    "password": "rahasia123",
+    "id_prodi": 2,
+    "angkatan": 2024
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("register_id", String(res.body.id_user));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

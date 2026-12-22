@@ -1,0 +1,19 @@
+meta {
+  name: 39_laporan_detail
+  type: http
+  seq: 39
+}
+
+get {
+  url: {{base_url}}/laporan/{{laporan_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+assert {
+  res.status: eq 200
+}

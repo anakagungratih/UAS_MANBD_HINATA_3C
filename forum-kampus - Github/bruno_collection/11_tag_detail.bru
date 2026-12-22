@@ -1,0 +1,15 @@
+meta {
+  name: 11_tag_detail
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{base_url}}/tag/{{tag_id}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

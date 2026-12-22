@@ -1,0 +1,31 @@
+meta {
+  name: 27_jawaban_create
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{base_url}}/pertanyaan/{{pertanyaan_id}}/jawaban
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{komang_token}}
+}
+
+body:json {
+  {
+    "isi": "Buat MongoClient lalu pilih database-nya."
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("jawaban_id", String(res.body.id));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

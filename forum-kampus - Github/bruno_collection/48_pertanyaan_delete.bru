@@ -1,0 +1,19 @@
+meta {
+  name: 48_pertanyaan_delete
+  type: http
+  seq: 48
+}
+
+delete {
+  url: {{base_url}}/pertanyaan/{{pertanyaan_id}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+assert {
+  res.status: eq 200
+}

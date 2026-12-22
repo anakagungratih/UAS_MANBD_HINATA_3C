@@ -1,0 +1,37 @@
+meta {
+  name: 22_pertanyaan_create
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{base_url}}/pertanyaan
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "judul": "Bagaimana cara menghubungkan FastAPI ke MongoDB?",
+    "isi": "Aku sudah memasang PyMongo, langkah selanjutnya apa?",
+    "id_komunitas": {{komunitas_id}},
+    "id_tags": [
+      4,
+      {{tag_id}}
+    ]
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("pertanyaan_id", String(res.body.id));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

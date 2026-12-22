@@ -1,0 +1,19 @@
+meta {
+  name: 08_tag_list
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{base_url}}/tag?jenis=prodi
+  body: none
+  auth: none
+}
+
+params:query {
+  jenis: prodi
+}
+
+assert {
+  res.status: eq 200
+}

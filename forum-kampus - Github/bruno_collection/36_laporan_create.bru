@@ -1,0 +1,34 @@
+meta {
+  name: 36_laporan_create
+  type: http
+  seq: 36
+}
+
+post {
+  url: {{base_url}}/laporan
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{made_token}}
+}
+
+body:json {
+  {
+    "target_tipe": "jawaban",
+    "target_id": "{{jawaban_id}}",
+    "alasan": "lainnya",
+    "keterangan": "Laporan uji dari Bruno"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("laporan_id", String(res.body.id));
+  }
+}
+
+assert {
+  res.status: eq 201
+}

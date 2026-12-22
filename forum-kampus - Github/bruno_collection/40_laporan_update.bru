@@ -1,0 +1,25 @@
+meta {
+  name: 40_laporan_update
+  type: http
+  seq: 40
+}
+
+put {
+  url: {{base_url}}/laporan/{{laporan_id}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{admin_token}}
+}
+
+body:json {
+  {
+    "status": "ditolak"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
